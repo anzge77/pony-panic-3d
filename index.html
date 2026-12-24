@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#8fd3ff">
+  <meta name="color-scheme" content="only light">
+  <title>Pony Panic – Stall-Chaos Deluxe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="menu">
+  <canvas id="scene" aria-label="3D-Koppel mit Pferd. Wischen dreht die Kamera."></canvas>
+
+  <header id="title">
+    <h1>Pony Panic</h1>
+    <p>Stall-Chaos Deluxe</p>
+  </header>
+
+  <footer id="ui">
+    <div id="info">
+      <strong id="horse-name"></strong>
+      <span id="horse-text"></span>
+      <span id="ability-info"></span>
+      <span>🏆 Rekord: <b id="menu-record">0</b></span>
+    </div>
+    <button type="button" id="start-btn">Los gaht's!</button>
+    <nav id="picker">
+      <button type="button" data-horse="early"><i></i>Early</button>
+      <button type="button" data-horse="elisca"><i></i>Elisca</button>
+      <button type="button" data-horse="jacci"><i></i>Jacci</button>
+    </nav>
+    <p id="hint">Wische zum Drehen · Tipp aufs Ross!</p>
+  </footer>
+
+  <!-- Während dem Spiel: Anzeige oben -->
+  <div id="hud">
+    <div class="hud-box">⭐ <span id="score">0</span></div>
+    <div class="hud-box" id="time-box">⏱️ <span id="time">30</span></div>
+    <div class="hud-box">🏆 <span id="highscore">0</span></div>
+  </div>
+
+  <!-- Während dem Spiel: Kommentar und Spezialfähigkeit unten -->
+  <div id="gamebar">
+    <div id="bubble" aria-live="polite"></div>
+    <button type="button" id="ability-btn" disabled></button>
+  </div>
+
+  <button type="button" id="sound-btn"></button>
+
+  <section id="end-screen" hidden>
+    <div class="card">
+      <h2>Fertig!</h2>
+      <p>Dini Pünkt</p>
+      <p id="final-score">0</p>
+      <p id="new-record" hidden>🎉 Neue Rekord! 🎉</p>
+      <p id="end-comment"></p>
+      <p>🏆 Rekord mit <span id="end-name"></span>: <b id="end-record">0</b></p>
+      <button type="button" id="again-btn">Nochmal spielen</button>
+      <button type="button" id="change-btn">Anders Ross wähle</button>
+    </div>
+  </section>
+
+  <div id="error" hidden></div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/horses.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/dinge.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/spiel.js"></script>
+</body>
+</html>
